@@ -15,7 +15,7 @@ console.log({
 });
 
 const ormconfig: DataSourceOptions = {
-    type: process.env.DB_TYPE as "postgres" | "mysql" | "sqlite",
+    type: process.env.DB_TYPE as "postgres" | "mysql" | "better-sqlite3",
     host: process.env.DB_HOST,
     port: parseInt(process.env.DB_PORT || "5432"),
     username: process.env.DB_USERNAME,
@@ -26,7 +26,7 @@ const ormconfig: DataSourceOptions = {
     migrations: isProd || isStage || isTest ? ['.svelte-kit/output/server/db/migrations/*.js'] : isDev ? ['src/lib/server/db/migrations/*.{ts,js}'] : [],
 };
 
-if (process.env.DB_TYPE === "sqlite") {
+if (process.env.DB_TYPE === "better-sqlite3") {
     delete ormconfig.host;
     delete ormconfig.port;
     delete ormconfig.username;
