@@ -10,7 +10,7 @@ export const UserRepository = AppDataSource.getRepository(User).extend({
     },
 
     async getUserDetails(userId: number) {
-        return await this.findOne({ where: { id: userId }, relations: ['userGroups'] });
+        return await this.findOne({ where: { id: userId }, relations: { userGroups: true } });
     },
 
     async findByName(firstName: string, lastName: string) {

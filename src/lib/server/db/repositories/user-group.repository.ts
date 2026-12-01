@@ -13,11 +13,11 @@ export const UserGroupRepository = AppDataSource.getRepository(UserGroup).extend
     },
 
     async findUserGroupsByUserId(userId: number) {
-        return await this.find({ where: { user: { id: userId } }, relations: ['group'] });
+        return await this.find({ where: { user: { id: userId } }, relations: { group: true } });
     },
 
     async findUserGroupsByGroupId(groupId: number) {
-        return await this.find({ where: { group: { id: groupId } }, relations: ['user'] });
+        return await this.find({ where: { group: { id: groupId } }, relations: { user: true } });
     },
 
     async findUserGroupsByUserAndGroup(userId: number, groupId: number) {
@@ -26,7 +26,7 @@ export const UserGroupRepository = AppDataSource.getRepository(UserGroup).extend
                 user: { id: userId },
                 group: { id: groupId }
             },
-            relations: ['user', 'group']
+            relations: { user: true, group: true }
         });
     },
 

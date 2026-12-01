@@ -1,7 +1,6 @@
 import { UserRepository } from "../repositories/user.repository";
 import { UserGroupService } from "../services/user-group.service";
 import { User } from "../entities/User";
-import { type FindOptionsWhere, ObjectId } from "typeorm";
 
 export class UserService {
     private static instance: UserService;
@@ -42,7 +41,7 @@ export class UserService {
         await UserRepository.softDeleteById(userId);
     }
 
-    async delete(criteria: string | string[] | number | number[] | Date | Date[] | ObjectId | ObjectId[] | FindOptionsWhere<User>): Promise<void> {        
+    async delete(criteria: Parameters<typeof UserRepository.delete>[0]): Promise<void> {        
         await UserRepository.delete(criteria);
     }
 
